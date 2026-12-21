@@ -14,7 +14,7 @@ Point iis2csv at an `inetpub` folder, or any folder that holds IIS logs. It find
   *      |_||_||___/|_____| \___||___/  \_/      *
   *                                              *
   *       IIS logs -> one easy-to-read CSV       *
-  *         by MrVergilChair  |  v1.0.0          *
+  *         by MrVergilChair  |  v1.1.0          *
   *                                              *
   ************************************************
 ```
@@ -23,7 +23,7 @@ Point iis2csv at an `inetpub` folder, or any folder that holds IIS logs. It find
 
 - Finds IIS web and FTP logs by their header, so renamed folders still work
 - One CSV of every site, sorted by time
-- Site names read from `applicationHost.config`
+- Site names read from `applicationHost.config`, using the name each site had at the time of the request
 - The most useful columns first: timestamp, site, client IPs, method, URL, status
 - A summary on screen and in a `.txt` file next to the CSV
 - An optional time window with `-From` / `-To`
@@ -84,6 +84,7 @@ Columns appear in this order, renamed from their IIS field names. A column only 
 | Timestamp (UTC) | `date` + `time` |
 | Site ID | `s-sitename` |
 | Site Name | added: from `applicationHost.config` |
+| Site Name Note | added: only appears if a site in the logs changed name |
 | X-Forwarded-For | `X-Forwarded-For` |
 | Client IP | `c-ip` |
 | Username | `cs-username` |
@@ -109,6 +110,11 @@ Columns appear in this order, renamed from their IIS field names. A column only 
 | Source File | added: the log file the row came from |
 | Line Number | added: the row's line in that file |
 | Parse Note | added: only set when a line didn't match its header |
+
+## Limitations
+
+- Site names and name changes come from the config copies IIS keeps in `inetpub\history`. IIS keeps only the last 10 by default, so older changes can't be seen.
+- Only IIS logs in W3C format (the default) are parsed. HTTPERR logs are listed in the summary but not parsed.
 
 ## License
 
