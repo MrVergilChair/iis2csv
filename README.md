@@ -75,6 +75,41 @@ powershell -ExecutionPolicy Bypass -File .\iis2csv.ps1 -Path E:\inetpub
 - `iis2csv_<date>_<time>.csv`: every request, sorted by time
 - `iis2csv_<date>_<time>_summary.txt`: the run summary, including the CSV's SHA-256 hash
 
+## Columns
+
+Columns appear in this order, renamed from their IIS field names. A column only appears if at least one log has that field.
+
+| Column | IIS field |
+|---|---|
+| Timestamp (UTC) | `date` + `time` |
+| Site ID | `s-sitename` |
+| Site Name | added: from `applicationHost.config` |
+| X-Forwarded-For | `X-Forwarded-For` |
+| Client IP | `c-ip` |
+| Username | `cs-username` |
+| Method | `cs-method` |
+| URL Path | `cs-uri-stem` |
+| Query String | `cs-uri-query` |
+| Status | `sc-status` |
+| Status Meaning | added: for example `404` becomes `Not Found` |
+| User Agent | `cs(User-Agent)` |
+| Referrer | `cs(Referer)` |
+| Bytes Sent | `sc-bytes` |
+| Time Taken (ms) | `time-taken` |
+| Server Name | `s-computername` |
+| Server IP | `s-ip` |
+| Server Port | `s-port` |
+| Host | `cs-host` |
+| Bytes Received | `cs-bytes` |
+| Substatus | `sc-substatus` |
+| Win32 Status | `sc-win32-status` |
+| HTTP Version | `cs-version` |
+| Cookie | `cs(Cookie)` |
+| *(other custom fields)* | as logged |
+| Source File | added: the log file the row came from |
+| Line Number | added: the row's line in that file |
+| Parse Note | added: only set when a line didn't match its header |
+
 ## License
 
 [MIT](LICENSE)
